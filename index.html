@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentorship Application Form | Nurudeen Danjuma</title>
+  <meta name="description" content="Accessible HTML application form for a web development mentorship programme.">
+  <meta name="author" content="Nurudeen Danjuma">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1rem; line-height: 1.5; }
+    fieldset { margin: 1.5rem 0; padding: 1rem; }
+    legend { font-weight: bold; padding: 0 0.5rem; }
+    label { display: block; margin-top: 0.75rem; }
+    fieldset fieldset { margin: 0.75rem 0; }
+    fieldset fieldset { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.5rem; align-items: center; }
+    fieldset fieldset legend { grid-column: 1 / -1; }
+    fieldset fieldset label { margin-top: 0; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="date"], input[type="number"], select, textarea { width: 100%; max-width: 100%; padding: 0.4rem; box-sizing: border-box; }
+    label.inline { display: inline; margin-left: 0.4rem; }
+    .hint { font-size: 0.9rem; color: #444; margin: 0.1rem 0 0; }
+    button { margin-top: 1rem; padding: 0.6rem 1.2rem; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mentorship Application Form</h1>
+    <p>Fields marked with an asterisk (*) are required.</p>
+  </header>
+
+  <main>
+    <!--
+      Action and method choices:
+      - method="post": the form contains personal data (name, email, phone, date of birth).
+        GET would put it in the URL, where it ends up in browser history and server logs.
+      - action="/apply": a placeholder endpoint. This assignment has no working backend,
+        so submitting shows a "not found" page in a real browser.
+    -->
+    <form action="/apply" method="post">
+
+      <fieldset>
+        <legend>Personal information</legend>
+
+        <label for="full-name">Full name *</label>
+        <input type="text" id="full-name" name="full_name" required minlength="2" maxlength="100" autocomplete="name">
+
+        <label for="email">Email address *</label>
+        <input type="email" id="email" name="email" required maxlength="254" autocomplete="email">
+
+        <label for="phone">Phone number *</label>
+        <input type="tel" id="phone" name="phone" required pattern="[0-9+ ()\-]{7,20}" title="7 to 20 characters: digits, spaces, plus, brackets or hyphens" autocomplete="tel">
+        <p class="hint">Example: +234 800 000 0000</p>
+
+        <label for="dob">Date of birth *</label>
+        <input type="date" id="dob" name="date_of_birth" required min="1950-01-01" max="2010-12-31" autocomplete="bday">
+        <p class="hint">Applicants must be 16 or older.</p>
+
+        <fieldset>
+          <legend>Gender (optional)</legend>
+          <input type="radio" id="gender-female" name="gender" value="female">
+          <label for="gender-female">Female</label>
+          <input type="radio" id="gender-male" name="gender" value="male">
+          <label for="gender-male">Male</label>
+          <input type="radio" id="gender-na" name="gender" value="prefer_not_to_say">
+          <label for="gender-na">Prefer not to say</label>
+        </fieldset>
+      </fieldset>
+
+      <fieldset>
+        <legend>Development information</legend>
+
+        <label for="experience">Current experience level *</label>
+        <select id="experience" name="experience_level" required>
+          <option value="">Choose your level</option>
+          <option value="beginner">Beginner: new to coding</option>
+          <option value="basic">Basic: built a few small pages</option>
+          <option value="intermediate">Intermediate: built small projects</option>
+          <option value="advanced">Advanced: work with code regularly</option>
+        </select>
+
+        <fieldset>
+          <legend>Areas of interest (choose any)</legend>
+          <input type="checkbox" id="int-html" name="interests" value="html_css">
+          <label for="int-html">HTML and CSS</label>
+          <input type="checkbox" id="int-js" name="interests" value="javascript">
+          <label for="int-js">JavaScript</label>
+          <input type="checkbox" id="int-backend" name="interests" value="backend">
+          <label for="int-backend">Backend</label>
+          <input type="checkbox" id="int-db" name="interests" value="databases">
+          <label for="int-db">Databases</label>
+          <input type="checkbox" id="int-git" name="interests" value="git_github">
+          <label for="int-git">Git and GitHub</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferred learning track *</legend>
+          <input type="radio" id="track-frontend" name="track" value="frontend" required>
+          <label for="track-frontend">Frontend</label>
+          <input type="radio" id="track-backend" name="track" value="backend">
+          <label for="track-backend">Backend</label>
+          <input type="radio" id="track-fullstack" name="track" value="fullstack">
+          <label for="track-fullstack">Full-stack</label>
+        </fieldset>
+
+        <label for="github">GitHub profile URL (optional)</label>
+        <input type="url" id="github" name="github_url" maxlength="200" pattern="https://github\.com/.+" title="A link like https://github.com/your-username" autocomplete="url">
+        <p class="hint">Example: https://github.com/your-username</p>
+
+        <label for="reason">Why do you want to join? *</label>
+        <textarea id="reason" name="reason" rows="5" required minlength="30" maxlength="600"></textarea>
+        <p class="hint">30 to 600 characters.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Other</legend>
+
+        <label for="hours">Hours per week you can commit *</label>
+        <input type="number" id="hours" name="hours_per_week" required min="2" max="40" step="1">
+
+        <fieldset>
+          <legend>Preferred times (choose any)</legend>
+          <input type="checkbox" id="time-weekday-am" name="availability" value="weekday_morning">
+          <label for="time-weekday-am">Weekday mornings</label>
+          <input type="checkbox" id="time-weekday-pm" name="availability" value="weekday_evening">
+          <label for="time-weekday-pm">Weekday evenings</label>
+          <input type="checkbox" id="time-weekend" name="availability" value="weekend">
+          <label for="time-weekend">Weekends</label>
+        </fieldset>
+
+        <input type="checkbox" id="agree" name="agree_rules" value="yes" required>
+        <label for="agree" class="inline">I agree to follow the mentorship rules. *</label>
+      </fieldset>
+
+      <button type="submit">Submit application</button>
+    </form>
+  </main>
+
+  <footer>
+    <p><small>&copy; 2026 Nurudeen Danjuma. Practice form: no data is stored.</small></p>
+  </footer>
+</body>
+</html>
